@@ -1,1 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#6d28d9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EthioBiz">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABIFBMVEXPqZrfpFyfdc/plh+lbJ60haLu0Is/H79fJb1qMsx5Qt93Q918St+IV/KpiuHEeVU/AH9mM5l9Q721c36ZZv+JWPe/gHltN853RNp8SuNkLMODUuz9/P7j2PZhKL0AAACATufBqe28o+y2m+eOY9tuOuT6uC+JWc362XL7xkj6pw6ZcuFeJbvazfN/f//Gse7zt0j+wjZeJMeBTc5xO9ORaeHmyI9xO9SHV/KbZrKqVf/lqVT+01Ps5vn/8YJVVf9/P792QdqHV/HRlmzat5LwqC7+6oNyPNWTWbSwd5GpdqjQiFPe0fXyymv+4nYAAP9VAKpcJLheJbp/AP9gJr7KimfDjITap3P9shpcI7ZVVapgJbtmM8xwOtN0QtiGVu+qGAToAAAAYHRSTlP/////////BJJTU5Lmkv//BAX//wVi//7+/v7+///+AP////////////////v/Av//////TP//y8v/A/////8DBMpM/////yn/////////AQNSzQLI/////yoDUAWTUCm0vBVOAAADWUlEQVR42q2X6VbiMBiGI7gv4+xJozYIhraoTBEEERCR1QV13B23+7+L+Rq2tLa1dOb9Ae05fZ5+WSGIWUkzdni0tLdiTywWU2wh/dQW5g/ZRVqgyPrYZ+yHk/bhCVwuzjNWHQgO2dt73IfvOWptAIVgnx2tjMtbCpKzSkdheYIJGP4wlGZv4XgrbZZG6f290LxSqKaRWwMC8mDIMfQ94PhxiMUAO+QxLjyjo2C8EkGQxnQ+n5/CIwHOoaUPeUugaK0DK61W6yCPpbygvSA8pKHr+nQePs5tggIKyBOiadlsozWt6w1ZgFFQHrqRNM7P9W753kfgy2v5c10vmoaPwG/8udbV9a5GzEzdU+DgbTOHF6H/JrJcayZvvQTO93O5/pNyt4zg+a/Nh1MPgZ2HBX+i8SE/VTbKd4u7kd1INLXMXQVOXrsvG1Okp8DIMIzjlVUrZgq5VmDjrdebwBgTRW4NXx0uT3biq/0QF4GDJ3cZM1MyM4ZxR3i2lDHNIscJH4Gj/7RSJpmpE60OX6XJUjJpdjjxE8g8lH+chExyonBxlUyWstASb0HMzmfrgEz0RoBnb60b2P8woX4Cqfxi86H58HM4jfjkxG1vF/EU2PnjVCrVLPLRzsv7O5CnwMZrp8CfZiV+uAH6CEZ8Jwr8t9EqiJ9tQ84S4klPgdR/8P5oZzh/8W5lTaSy4SeQx78TXSajFYR31/oJKiD2RTy+wPH7EaKCEALqJ9j4WEAlgeOnO5CASgIBbsZFEsLgLaAjfijoz5x1kV+b1ur5UEAlAQkhoJKAhBBQSUDsgrgQYE8BpiNeCMiHAvpOQCUBcRNgfwH9nwLyjwLiIlh3CDRLsCMJqLsAjy9QVRdBPLhAfS8Qa2E9IgvOPAWq6loBdKKYOVgb7IkeAtUpgMkr1mL8U3/BJsSuvN3flcm2RVcqn3YkXhaI3V/+J9y/xcPF1/u28VuophAH5R15+Ho4vUILSnAeO3hVpbPoNfz7oQL1CT2LNoTjVXr1BbFXJTS/RX/DmalaU0LzV5fXcOhqB6jAlVfVR3aN4OSWI+F4aMBl7+CZI8rY/b9Fga8Ojr7tgjLW/IHm05tHNjM4fINorhCcty5unhjUPxCw9AWbyb0UgtZ/Mzv3mV1cC/QviqfF5YQAjC4AAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script>try{var th=localStorage.getItem("ethiobiz-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",th)}catch(e){}</script>
+<title>EthioBiz Pro — Premium</title>
+<style>
+:root{--bg:#f5f2fb;--surface:#fff;--surface2:#faf7ff;--text:#1f1633;--muted:#7a6f8d;--line:#ece6f6;--purple:#6d28d9;--purple2:#8b5cf6;--purple-dark:#5b21b6;--soft:#f1e8ff;--red:#dc4545;--green:#138a55;--gold:#f59e0b;--shadow:0 8px 28px rgba(76,29,149,.09);--grad:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 55%,#5b21b6 100%);--notice:#fff7e6;--noticet:#805400}
+[data-theme=dark]{--bg:#0e0a18;--surface:#191327;--surface2:#211a33;--text:#efe9fb;--muted:#9d92b3;--line:#2c2343;--soft:#2a1f47;--shadow:0 8px 28px rgba(0,0,0,.45);--notice:#3a2d10;--noticet:#f3d38a;--green:#34d399;--red:#f06a6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Ethiopic",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--grad);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(109,40,217,.25);transition:transform .12s,opacity .12s}
+button:active{transform:scale(.97)}button:hover{opacity:.93}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--purple2);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+input::placeholder{color:var(--muted);opacity:.7}
+textarea{min-height:75px;resize:vertical}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}
+header{background:var(--grad);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:0 0 26px 26px;box-shadow:0 10px 30px rgba(91,33,182,.28);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:46px;height:46px;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:0 0 auto}
+.brand h2{font-size:20px;margin:0;color:#fff;letter-spacing:-.3px;white-space:nowrap}.brand p{margin:3px 0 0;color:rgba(255,255,255,.78);font-size:11.5px}
+.header-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.header-actions button{font-size:12px;padding:9px 11px;background:rgba(255,255,255,.18);box-shadow:none;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.header-actions button.danger{background:rgba(220,69,69,.85)}
+main{padding:18px 16px 110px;max-width:1100px;margin:auto}
+section{display:none}section.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h3{font-size:22px;margin:10px 0 18px;letter-spacing:-.3px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.panel{background:var(--surface);padding:16px;border-radius:20px;margin-bottom:13px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.card{position:relative;overflow:hidden}
+.card i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);font-size:17px;margin-bottom:9px}
+.card small{color:var(--muted);font-size:12.5px;font-weight:600}.card strong{display:block;font-size:21px;margin-top:6px;overflow-wrap:anywhere;letter-spacing:-.3px}
+.card.hot{background:var(--grad);border:0}.card.hot small,.card.hot strong{color:#fff}.card.hot i{background:rgba(255,255,255,.22)}
+.panel h4{margin:0 0 14px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{width:100%}.secondary{background:var(--soft);color:var(--purple2);box-shadow:none}[data-theme=light] .secondary{color:var(--purple-dark)}.danger{background:var(--red);box-shadow:none}.success{background:var(--green)}
+.smallbtn{padding:8px 10px;font-size:12px}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;overflow-x:auto;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(60,20,120,.08);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{background:transparent;color:var(--muted);font-size:11px;min-width:66px;padding:7px 5px;line-height:1.4;box-shadow:none;border-radius:14px}
+.nav button.active{color:#fff;background:var(--grad);box-shadow:0 4px 12px rgba(109,40,217,.3)}
+.wrap{overflow-x:auto;margin-top:12px;border-radius:12px}
+table{width:100%;min-width:420px;background:var(--surface);border-collapse:collapse;font-size:13px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--purple2);background:var(--soft);font-size:12px}
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.row-actions button{padding:7px 9px;font-size:11px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:var(--soft);color:var(--purple2);font-size:11px;font-weight:700}
+.pill.red{background:rgba(220,69,69,.14);color:var(--red)}.pill.green{background:rgba(19,138,85,.14);color:var(--green)}
+.notice{padding:12px;border-radius:12px;background:var(--notice);color:var(--noticet);font-size:13px;line-height:1.5;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 80% at 50% 0,rgba(139,92,246,.28),transparent 60%),var(--bg)}
+.login-box{width:100%;max-width:390px;background:var(--surface);padding:26px;border-radius:26px;border:1px solid var(--line);box-shadow:0 20px 60px rgba(76,29,149,.18)}
+.login-box .logo{width:68px;height:68px;border-radius:19px;display:block;margin:0 auto 12px}
+.login-box h2{margin:0 0 6px;text-align:center;font-size:24px}.login-box .muted{text-align:center}
+.login-tools{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.login-tools button{padding:7px 12px;font-size:12px;background:var(--soft);color:var(--purple2);box-shadow:none}
+.hidden{display:none!important}
+.statline{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.statline:last-child{border:0}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.chart-head h4{margin:0}
+.seg{display:flex;background:var(--soft);border-radius:11px;padding:3px}
+.seg button{background:transparent;color:var(--muted);box-shadow:none;padding:6px 11px;font-size:12px;border-radius:9px}
+.seg button.on{background:var(--grad);color:#fff}
+.chart-sum{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin:2px 2px 6px}
+.chart-sum b{color:var(--text)}
+#chartBox svg{width:100%;height:auto;display:block}
+.ch-line{fill:none;stroke:var(--purple2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ch-grid{stroke:var(--line);stroke-width:1}
+.ch-txt{fill:var(--muted);font-size:11px}
+.ch-dot{fill:var(--surface);stroke:var(--purple2);stroke-width:3}
+.cr-cust{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;background:var(--surface2)}
+.cr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.cr-sale{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line);font-size:13px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,5,25,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{width:100%;max-width:380px;max-height:92vh;overflow:auto;background:var(--surface);border-radius:22px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#receiptBox{background:#fff;color:#111;border-radius:14px;padding:18px;font-size:13.5px;border:1px dashed #c9bfe0;margin-bottom:12px}
+#receiptBox h5{margin:0;text-align:center;font-size:18px}#receiptBox .rc-sub{text-align:center;color:#666;font-size:12px;margin:3px 0}
+#receiptBox hr{border:0;border-top:1px dashed #bbb;margin:11px 0}
+#receiptBox .rc-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+#receiptBox .rc-total{font-size:17px;font-weight:800}
+#receiptBox .rc-ty{text-align:center;margin-top:10px;color:#555}
+.rc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#1f1633;color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:700px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.forms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:380px){header{padding-left:12px;padding-right:12px}.brand h2{font-size:17px}.brand p{display:none}.header-actions button{font-size:11px;padding:8px}main{padding-left:12px;padding-right:12px}}
+@media print{body *{visibility:hidden}#receiptBox,#receiptBox *{visibility:visible}#receiptBox{position:absolute;left:0;top:0;width:100%;border:0}.modal{background:none}}
+</style>
+</head>
+<body>
 
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWIyMWI2Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InkiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEwNCIgeT0iMjg4IiB3aWR0aD0iNjgiIGhlaWdodD0iMTIwIiByeD0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjIyMiIgeT0iMjI0IiB3aWR0aD0iNjgiIGhlaWdodD0iMTg0IiByeD0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PHJlY3QgeD0iMzQwIiB5PSIxNTAiIHdpZHRoPSI2OCIgaGVpZ2h0PSIyNTgiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMTAgMjM2IEwyMTQgMTYwIEwyNzAgMTk2IEwzODggOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN5KSIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMzMCA4NiBMMzk2IDg0IEwzOTQgMTUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjeSkiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt="EthioBiz Pro">
+    <h2>EthioBiz Pro</h2>
+    <p class="muted">Premium Business Management · Secure Cloud Login</p>
+    <div class="login-tools"><button type="button" onclick="toggleLang()" class="langBtn">አማ</button><button type="button" onclick="toggleTheme()" class="themeBtn">🌙</button></div>
+    <label for="loginUser">Username</label>
+    <input id="loginUser" autocomplete="username" value="admin" placeholder="Username">
+    <label for="loginPass">Password</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="Password">
+    <button class="full" onclick="login()">Login to EthioBiz Pro</button>
+    <button class="full secondary" style="margin-top:9px" onclick="setupAdmin()">First Time? Create Admin Account</button>
+    <p id="loginError" style="color:#dc4545;font-size:13px"></p>
+    <p class="muted">Your admin account is secured in Cloudflare. First-time setup requires the private Setup Key from Worker settings.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="brand"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGI1Y2Y2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWIyMWI2Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InkiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxyZWN0IHg9IjEwNCIgeT0iMjg4IiB3aWR0aD0iNjgiIGhlaWdodD0iMTIwIiByeD0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9IjIyMiIgeT0iMjI0IiB3aWR0aD0iNjgiIGhlaWdodD0iMTg0IiByeD0iMTQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PHJlY3QgeD0iMzQwIiB5PSIxNTAiIHdpZHRoPSI2OCIgaGVpZ2h0PSIyNTgiIHJ4PSIxNCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMTAgMjM2IEwyMTQgMTYwIEwyNzAgMTk2IEwzODggOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN5KSIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTMzMCA4NiBMMzk2IDg0IEwzOTQgMTUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjeSkiIHN0cm9rZS13aWR0aD0iMjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==" alt=""><div><h2>EthioBiz Pro</h2><p>Business Management Software</p></div></div>
+  <div class="header-actions">
+    <button class="themeBtn" onclick="toggleTheme()" title="Theme">🌙</button>
+    <button class="langBtn" onclick="toggleLang()" title="Language">አማ</button>
+    <button onclick="changePassword()" title="Change Password">🔑</button>
+    <button class="danger" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main>
+<section id="home" class="active">
+  <h3>Dashboard</h3>
+  <div class="cards">
+    <div class="card hot"><i>💰</i><small>Total Sales</small><strong id="dashSales">0 ETB</strong></div>
+    <div class="card"><i>📅</i><small>Today's Sales</small><strong id="dashToday">0 ETB</strong></div>
+    <div class="card"><i>📈</i><small>Net Profit</small><strong id="dashProfit">0 ETB</strong></div>
+    <div class="card"><i>💸</i><small>Expenses</small><strong id="dashExpenses">0 ETB</strong></div>
+    <div class="card"><i>💳</i><small>Credit Due</small><strong id="dashCredit">0 ETB</strong></div>
+    <div class="card"><i>📦</i><small>Products</small><strong id="dashProducts">0</strong></div>
+    <div class="card"><i>👥</i><small>Customers</small><strong id="dashCustomers">0</strong></div>
+    <div class="card"><i>👨‍💼</i><small>Employees</small><strong id="dashEmployees">0</strong></div>
+    <div class="card"><i>🧮</i><small>Units in Stock</small><strong id="dashUnits">0</strong></div>
+    <div class="card"><i>⚠️</i><small>Low Stock Items</small><strong id="dashLow">0</strong></div>
+  </div>
+  <div class="panel"><div class="chart-head"><h4>Sales Trend</h4><div class="seg"><button id="rng7" class="on" onclick="setRange(7)">7D</button><button id="rng30" onclick="setRange(30)">30D</button></div></div><div id="chartSum" class="chart-sum"></div><div id="chartBox"></div></div>
+  <div class="panel"><h4>Recent Sales</h4><div id="recentSales" class="muted">No sales yet.</div></div>
+  <div class="panel"><h4>Low Stock Alert</h4><div id="lowStockList" class="muted">No low-stock products.</div></div>
+</section>
+
+<section id="stock">
+  <h3>📦 Inventory</h3>
+  <div class="panel">
+    <h4 id="productFormTitle">Add Product</h4>
+    <input id="productId" type="hidden">
+    <label>Product Name</label><input id="productName" placeholder="Product name">
+    <div class="grid2">
+      <div><label>Buying Price (ETB)</label><input id="productCost" type="number" min="0" step="0.01" placeholder="0"></div>
+      <div><label>Selling Price (ETB)</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="0"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Quantity</label><input id="productQty" type="number" min="0" step="1" placeholder="0"></div>
+      <div><label>Low Stock Alert At</label><input id="productMin" type="number" min="0" step="1" value="5"></div>
+    </div>
+    <label>Category (optional)</label><input id="productCategory" placeholder="e.g. Food, Electronics">
+    <button class="full" onclick="saveProduct()">Save Product</button>
+    <button id="cancelProductEdit" class="full secondary hidden" style="margin-top:8px" onclick="clearProductForm()">Cancel Edit</button>
+  </div>
+  <div class="panel">
+    <label>Search Products</label><input id="productSearch" placeholder="Search product..." oninput="renderProducts()">
+    <div class="wrap"><table><thead><tr><th>Product</th><th>Buy</th><th>Sell</th><th>Stock</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div>
+  </div>
+</section>
+
+<section id="sell">
+  <h3>💰 Sales</h3>
+  <div class="panel">
+    <h4>Record Sale</h4>
+    <label>Product</label><select id="saleProduct"></select>
+    <div class="grid2">
+      <div><label>Quantity</label><input id="saleQty" type="number" min="1" step="1" placeholder="Quantity"></div>
+      <div><label>Payment Method</label><select id="saleMethod"><option>Cash</option><option>Telebirr</option><option>Bank Transfer</option><option>Credit</option><option>Other</option></select></div>
+    </div>
+    <label>Customer (optional)</label><select id="saleCustomer"></select>
+    <label>Note (optional)</label><input id="saleNote" placeholder="Sale note">
+    <button class="full" onclick="recordSale()">Complete Sale</button>
+  </div>
+  <div class="panel"><h4>Sales History</h4><div class="wrap"><table><thead><tr><th>Date</th><th>Product</th><th>Qty</th><th>Total</th><th>Payment</th><th></th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
+</section>
+
+<section id="clients">
+  <h3>👥 Customers</h3>
+  <div class="panel">
+    <h4>Add Customer</h4>
+    <label>Full Name</label><input id="customerName" placeholder="Customer name">
+    <label>Phone</label><input id="customerPhone" type="tel" placeholder="Phone number">
+    <label>Address (optional)</label><input id="customerAddress" placeholder="Address">
+    <button class="full" onclick="addCustomer()">Save Customer</button>
+  </div>
+  <div class="panel"><h4>💳 Credit (Unpaid)</h4><div id="creditList"></div></div>
+  <div class="panel"><h4>Customer List</h4><div class="wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Address</th><th>Owes</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div>
+</section>
+
+<section id="expenses">
+  <h3>💸 Expenses</h3>
+  <div class="panel">
+    <h4>Record Expense</h4>
+    <label>Description</label><input id="expenseName" placeholder="Expense name">
+    <div class="grid2">
+      <div><label>Amount (ETB)</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="Amount"></div>
+      <div><label>Category</label><select id="expenseCategory"><option>Transport</option><option>Rent</option><option>Salary</option><option>Utilities</option><option>Supplies</option><option>Other</option></select></div>
+    </div>
+    <label>Note (optional)</label><input id="expenseNote" placeholder="Details">
+    <button class="full" onclick="addExpense()">Save Expense</button>
+  </div>
+  <div class="panel"><h4>Expense History</h4><div class="wrap"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Action</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div>
+</section>
+
+<section id="employees">
+  <h3>👨‍💼 Employees</h3>
+  <div class="panel">
+    <h4>Add Employee</h4>
+    <label>Full Name</label><input id="employeeName" placeholder="Employee name">
+    <div class="grid2">
+      <div><label>Phone</label><input id="employeePhone" type="tel" placeholder="Phone"></div>
+      <div><label>Job Title</label><input id="employeeRole" placeholder="e.g. Cashier"></div>
+    </div>
+    <label>Monthly Salary (ETB)</label><input id="employeeSalary" type="number" min="0" step="0.01" placeholder="Salary">
+    <button class="full" onclick="addEmployee()">Save Employee</button>
+  </div>
+  <div class="panel"><h4>Employee List</h4><div class="wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Role</th><th>Salary</th><th>Action</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
+</section>
+
+<section id="reports">
+  <h3>📊 Reports</h3>
+  <div class="panel">
+    <h4>Business Summary</h4>
+    <div class="statline"><span>Total Revenue</span><b id="repSales">0 ETB</b></div>
+    <div class="statline"><span>Cost of Goods Sold</span><b id="repCost">0 ETB</b></div>
+    <div class="statline"><span>Gross Profit</span><b id="repGross">0 ETB</b></div>
+    <div class="statline"><span>Operating Expenses</span><b id="repExpenses">0 ETB</b></div>
+    <div class="statline"><span>Net Profit / Loss</span><b id="repProfit">0 ETB</b></div>
+    <div class="statline"><span>Products in Inventory</span><b id="repProducts">0</b></div>
+    <div class="statline"><span>Inventory Cost Value</span><b id="repStockValue">0 ETB</b></div>
+  </div>
+  <div class="panel">
+    <h4>Backup & Restore</h4>
+    <p class="muted">Save a copy of your business data to your phone. Keep backup files somewhere safe.</p>
+    <button class="full" onclick="downloadBackup()">Download Data Backup</button>
+    <button class="full secondary" style="margin-top:9px" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
+    <input id="restoreFile" type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)">
+  </div>
+</section>
+
+<section id="settings">
+  <h3>⚙️ Settings</h3>
+  <div class="panel">
+    <h4>Business Information</h4>
+    <label>Business Name</label><input id="businessName" placeholder="Your business name">
+    <label>Phone Number</label><input id="businessPhone" placeholder="Business phone">
+    <label>Address</label><input id="businessAddress" placeholder="Business address">
+    <button class="full" onclick="saveBusinessSettings()">Save Business Details</button>
+  </div>
+  <div class="panel">
+    <h4>Cloud API Connection</h4>
+    <p class="muted">EthioBiz Pro connects to your Cloudflare Worker and saves business records in D1.</p>
+    <label>Worker API URL</label><input id="apiUrl" type="url" placeholder="https://your-worker.workers.dev">
+    <button class="full secondary" onclick="saveApiUrl()">Save API URL</button>
+    <p id="apiStatus" class="muted">Cloud connection not configured.</p>
+  </div>
+  <div class="panel">
+    <h4>📲 Install App</h4>
+    <p class="muted">Install EthioBiz Pro on your phone like a normal app.</p>
+    <button id="installBtn" class="full hidden" onclick="installApp()">Install App</button>
+    <p id="installHint" class="muted">Open the browser menu (⋮) and choose "Add to Home screen" or "Install app".</p>
+  </div>
+  <div class="panel">
+    <h4>Admin Security</h4>
+    <p class="muted">Admin login and password are verified by Cloudflare Worker. Password changes are saved securely in the cloud.</p>
+    <button class="full" onclick="changePassword()">Change Admin Login</button>
+  </div>
+</section>
+</main>
+
+<nav class="nav">
+<button class="active" onclick="go('home',this)">🏠<br>Home</button>
+<button onclick="go('stock',this)">📦<br>Stock</button>
+<button onclick="go('sell',this)">💰<br>Sales</button>
+<button onclick="go('clients',this)">👥<br>Clients</button>
+<button onclick="go('expenses',this)">💸<br>Expenses</button>
+<button onclick="go('employees',this)">👨‍💼<br>Staff</button>
+<button onclick="go('reports',this)">📊<br>Reports</button>
+<button onclick="go('settings',this)">⚙️<br>Settings</button>
+</nav>
+<div id="receiptModal" class="modal hidden" onclick="if(event.target===this)closeReceipt()"><div class="modal-card"><div id="receiptBox"></div><div class="rc-actions"><button onclick="shareReceipt('wa')">WhatsApp</button><button onclick="shareReceipt('tg')">Telegram</button><button class="secondary" onclick="copyReceipt()">Copy</button><button class="secondary" onclick="window.print()">Print</button></div><button class="full secondary" onclick="closeReceipt()">Close</button></div></div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+"use strict";
+const DATA_KEY="ethiobiz-data";
+const AUTH_KEY="ethiobiz-admin-auth-v1";
+const SETTINGS_KEY="ethiobiz-settings-v1";
+let data={products:[],sales:[],clients:[],expenses:[],employees:[]};
+let auth={username:"admin"};
+const DEFAULT_API_URL="https://ethiobiz-api.adonayyemane153.workers.dev";
+let apiToken=localStorage.getItem("ethiobiz-cloud-token-v1")||"";
+let cloudSaveQueue=Promise.resolve();
+let settings={businessName:"",businessPhone:"",businessAddress:"",apiUrl:DEFAULT_API_URL};
+const $=id=>document.getElementById(id);
+let LANG="en";try{LANG=localStorage.getItem("ethiobiz-lang")||"en";}catch(e){}
+const AM={"Premium Business Management · Secure Cloud Login": "ዘመናዊ የቢዝነስ አስተዳደር · ደህንነቱ የተጠበቀ መግቢያ", "Username": "የተጠቃሚ ስም", "Password": "የይለፍ ቃል", "Login to EthioBiz Pro": "ወደ EthioBiz Pro ግባ", "First Time? Create Admin Account": "የመጀመሪያ ጊዜ? የአድሚን መለያ ፍጠር", "Your admin account is secured in Cloudflare. First-time setup requires the private Setup Key from Worker settings.": "የአድሚን መለያህ በ Cloudflare ተጠብቋል። የመጀመሪያ ጊዜ ማዋቀር ከ Worker ቅንብር የሚገኘውን ሚስጥራዊ Setup Key ይጠይቃል።", "Enter username and password.": "የተጠቃሚ ስምና የይለፍ ቃል ያስገቡ።", "Connecting to Cloudflare...": "ከ Cloudflare ጋር በመገናኘት ላይ...", "Incorrect username or password.": "የተጠቃሚ ስም ወይም የይለፍ ቃል ትክክል አይደለም።", "Business Management Software": "የቢዝነስ አስተዳደር ሶፍትዌር", "Logout": "ውጣ", "Change Password": "የይለፍ ቃል ቀይር", "Theme": "ገጽታ", "Language": "ቋንቋ", "Dashboard": "ዳሽቦርድ", "Total Sales": "ጠቅላላ ሽያጭ", "Today's Sales": "የዛሬ ሽያጭ", "Net Profit": "የተጣራ ትርፍ", "Expenses": "ወጪዎች", "Credit Due": "ያልተከፈለ ብድር", "Products": "ምርቶች", "Customers": "ደንበኞች", "Employees": "ሠራተኞች", "Units in Stock": "በክምችት ያሉ", "Low Stock Items": "ሊያልቁ የተቃረቡ", "Sales Trend": "የሽያጭ አዝማሚያ", "Best day": "ምርጥ ቀን", "7D": "7 ቀን", "30D": "30 ቀን", "Recent Sales": "የቅርብ ጊዜ ሽያጮች", "No sales yet.": "እስካሁን ሽያጭ የለም።", "Low Stock Alert": "የክምችት ማስጠንቀቂያ", "No low-stock products.": "ሊያልቅ የተቃረበ ምርት የለም።", "left": "ቀርቷል", "📦 Inventory": "📦 ክምችት", "Add Product": "ምርት ጨምር", "Edit Product": "ምርት አስተካክል", "Product Name": "የምርት ስም", "Buying Price (ETB)": "የመግዣ ዋጋ (ብር)", "Selling Price (ETB)": "መሸጫ ዋጋ (ብር)", "Quantity": "ብዛት", "Low Stock Alert At": "ማስጠንቀቂያ በ", "Category (optional)": "ምድብ (አማራጭ)", "Save Product": "ምርት አስቀምጥ", "Cancel Edit": "ማስተካከል ተው", "Search Products": "ምርት ፈልግ", "Product": "ምርት", "Buy": "ግዢ", "Sell": "ሽያጭ", "Stock": "ክምችት", "Actions": "ድርጊቶች", "Edit": "አስተካክል", "Delete": "ሰርዝ", "Low": "ዝቅተኛ", "No products found.": "ምርት አልተገኘም።", "Product name": "የምርት ስም", "Search product...": "ምርት ፈልግ...", "e.g. Food, Electronics": "ለምሳሌ ምግብ፣ ኤሌክትሮኒክስ", "Choose product": "ምርት ምረጥ", "💰 Sales": "💰 ሽያጭ", "Record Sale": "ሽያጭ መዝግብ", "Payment Method": "የክፍያ ዘዴ", "Cash": "ጥሬ ገንዘብ", "Telebirr": "ቴሌብር", "Bank Transfer": "የባንክ ዝውውር", "Credit": "ብድር", "Other": "ሌላ", "Customer (optional)": "ደንበኛ (አማራጭ)", "Note (optional)": "ማስታወሻ (አማራጭ)", "Complete Sale": "ሽያጭ ጨርስ", "Sales History": "የሽያጭ ታሪክ", "Date": "ቀን", "Qty": "ብዛት", "Total": "ድምር", "Payment": "ክፍያ", "Walk-in customer": "ድንገተኛ ደንበኛ", "No sales recorded.": "ሽያጭ አልተመዘገበም።", "Sale note": "የሽያጭ ማስታወሻ", "Paid": "ተከፍሏል", "Unpaid": "አልተከፈለም", "👥 Customers": "👥 ደንበኞች", "Add Customer": "ደንበኛ ጨምር", "Full Name": "ሙሉ ስም", "Phone": "ስልክ", "Address (optional)": "አድራሻ (አማራጭ)", "Save Customer": "ደንበኛ አስቀምጥ", "Customer List": "የደንበኞች ዝርዝር", "Name": "ስም", "Address": "አድራሻ", "Owes": "ያለበት", "Action": "ድርጊት", "No customers yet.": "ደንበኛ የለም።", "Customer name": "የደንበኛ ስም", "Phone number": "ስልክ ቁጥር", "💳 Credit (Unpaid)": "💳 ብድር (ያልተከፈለ)", "Total owed": "ጠቅላላ ዕዳ", "Mark Paid": "ተከፍሏል በል", "Remind": "አስታውስ", "No unpaid credit.": "ያልተከፈለ ብድር የለም።", "💸 Expenses": "💸 ወጪዎች", "Record Expense": "ወጪ መዝግብ", "Description": "መግለጫ", "Amount (ETB)": "መጠን (ብር)", "Category": "ምድብ", "Transport": "መጓጓዣ", "Rent": "ኪራይ", "Salary": "ደመወዝ", "Utilities": "አገልግሎት", "Supplies": "አቅርቦት", "Save Expense": "ወጪ አስቀምጥ", "Expense History": "የወጪ ታሪክ", "Amount": "መጠን", "Expense name": "የወጪ ስም", "Details": "ዝርዝር", "No expenses yet.": "ወጪ የለም።", "👨‍💼 Employees": "👨‍💼 ሠራተኞች", "Add Employee": "ሠራተኛ ጨምር", "Job Title": "የሥራ መደብ", "Monthly Salary (ETB)": "ወርሃዊ ደመወዝ (ብር)", "Save Employee": "ሠራተኛ አስቀምጥ", "Employee List": "የሠራተኞች ዝርዝር", "Role": "ሚና", "No employees yet.": "ሠራተኛ የለም።", "Employee name": "የሠራተኛ ስም", "e.g. Cashier": "ለምሳሌ ገንዘብ ተቀባይ", "📊 Reports": "📊 ሪፖርቶች", "Business Summary": "የቢዝነስ ማጠቃለያ", "Total Revenue": "ጠቅላላ ገቢ", "Cost of Goods Sold": "የሸቀጦች ወጪ", "Gross Profit": "ጠቅላላ ትርፍ", "Operating Expenses": "የሥራ ማስኬጃ ወጪ", "Net Profit / Loss": "የተጣራ ትርፍ / ኪሳራ", "Products in Inventory": "በክምችት ያሉ ምርቶች", "Inventory Cost Value": "የክምችት ዋጋ", "Backup & Restore": "ምትኬ እና መመለስ", "Save a copy of your business data to your phone. Keep backup files somewhere safe.": "የቢዝነስ ዳታህን ቅጂ ስልክህ ላይ አስቀምጥ። የምትኬ ፋይሉን አስተማማኝ ቦታ አኑር።", "Download Data Backup": "ምትኬ አውርድ", "Restore Backup": "ምትኬ መልስ", "⚙️ Settings": "⚙️ ቅንብሮች", "Business Information": "የቢዝነስ መረጃ", "Business Name": "የቢዝነስ ስም", "Phone Number": "ስልክ ቁጥር", "Save Business Details": "አስቀምጥ", "Your business name": "የቢዝነስህ ስም", "Business phone": "የቢዝነስ ስልክ", "Business address": "የቢዝነስ አድራሻ", "Cloud API Connection": "የክላውድ ግንኙነት", "EthioBiz Pro connects to your Cloudflare Worker and saves business records in D1.": "EthioBiz Pro ከ Cloudflare Worker ጋር ተገናኝቶ መረጃን በ D1 ያስቀምጣል።", "Worker API URL": "Worker API አድራሻ", "Save API URL": "አድራሻ አስቀምጥ", "Cloud connection not configured.": "የክላውድ ግንኙነት አልተዋቀረም።", "📲 Install App": "📲 አፑን ጫን", "Install EthioBiz Pro on your phone like a normal app.": "EthioBiz Pro ን እንደ ሌላ አፕ ስልክህ ላይ ጫን።", "Install App": "አፑን ጫን", "Open the browser menu (⋮) and choose \"Add to Home screen\" or \"Install app\".": "የብራውዘር ሜኑን (⋮) ከፍተህ \"Add to Home screen\" ወይም \"Install app\" ምረጥ።", "Admin Security": "የአድሚን ደህንነት", "Admin login and password are verified by Cloudflare Worker. Password changes are saved securely in the cloud.": "የአድሚን መግቢያ እና የይለፍ ቃል በ Cloudflare Worker ይረጋገጣል። የይለፍ ቃል ለውጥ በክላውድ ደህንነቱ ተጠብቆ ይቀመጣል።", "Change Admin Login": "የአድሚን ይለፍ ቃል ቀይር", "Home": "መነሻ", "Clients": "ደንበኞች", "Sales": "ሽያጭ", "Staff": "ሠራተኞች", "Reports": "ሪፖርት", "Settings": "ቅንብር", "Cloud connected. Data is synced with D1.": "ከክላውድ ጋር ተገናኝቷል። ዳታ ተመሳስሏል።", "Worker URL configured. Log in to connect to D1.": "የ Worker አድራሻ ተዋቅሯል። ለመገናኘት ግባ።", "Cloud sync: Saved successfully.": "ክላውድ፦ በተሳካ ሁኔታ ተቀምጧል።", "Receipt No": "ደረሰኝ ቁጥር", "Customer": "ደንበኛ", "Status": "ሁኔታ", "UNPAID (Credit)": "ያልተከፈለ (ብድር)", "Thank you!": "እናመሰግናለን!", "Copy": "ቅዳ", "Print": "አትም", "Close": "ዝጋ", "Copied!": "ተቀድቷል!", "Product updated.": "ምርቱ ተስተካክሏል።", "Product added.": "ምርት ተጨምሯል።", "Sale recorded successfully.": "ሽያጭ ተመዝግቧል።", "Business details saved.": "ተቀምጧል።", "API URL setting saved.": "የ API አድራሻ ተቀምጧል።", "Choose a customer for credit sales.": "ለብድር ሽያጭ ደንበኛ ምረጥ።", "Mark this credit as paid?": "ይህ ብድር ተከፍሏል?", "Marked as paid.": "እንደተከፈለ ተመዝግቧል።", "Saving failed. Your phone storage may be full. Download a backup if possible.": "ማስቀመጥ አልተሳካም። የስልክህ ማከማቻ ሞልቶ ሊሆን ይችላል። ከተቻለ ምትኬ አውርድ።", "Enter the SETUP_KEY secret you saved in Cloudflare Worker:": "በ Cloudflare Worker ያስቀመጥከውን SETUP_KEY አስገባ፦", "Choose admin username (at least 3 characters):": "የአድሚን ስም ምረጥ (ቢያንስ 3 ፊደል)፦", "Username must be at least 3 characters.": "የተጠቃሚ ስም ቢያንስ 3 ፊደል መሆን አለበት።", "Create admin password (at least 8 characters):": "የአድሚን የይለፍ ቃል ፍጠር (ቢያንስ 8 ፊደል)፦", "Password must be at least 8 characters.": "የይለፍ ቃል ቢያንስ 8 ፊደል መሆን አለበት።", "Confirm admin password:": "የይለፍ ቃሉን አረጋግጥ፦", "Passwords do not match.": "የይለፍ ቃሎቹ አይመሳሰሉም።", "Admin account created in Cloudflare. Now log in using your new username and password.": "የአድሚን መለያ ተፈጥሯል። አሁን በአዲሱ ስምና የይለፍ ቃል ግባ።", "Admin setup failed: ": "የአድሚን ማዋቀር አልተሳካም፦ ", "Cloud database is empty, but this phone has existing business data. Upload this phone's data to Cloudflare now?": "የክላውድ ዳታቤዝ ባዶ ነው፣ ይህ ስልክ ግን ዳታ አለው። የስልኩን ዳታ አሁን ወደ Cloudflare ልጫን?", "Are you sure you want to logout?": "መውጣት እርግጠኛ ነህ?", "Please log in first.": "እባክህ መጀመሪያ ግባ።", "Enter current password:": "የአሁኑን የይለፍ ቃል አስገባ፦", "Enter new password (at least 8 characters):": "አዲስ የይለፍ ቃል አስገባ (ቢያንስ 8 ፊደል)፦", "Confirm new password:": "አዲሱን የይለፍ ቃል አረጋግጥ፦", "Password changed successfully. Please log in again.": "የይለፍ ቃል ተቀይሯል። እንደገና ግባ።", "Please enter valid product details.": "ትክክለኛ የምርት መረጃ አስገባ።", "Delete this product?": "ይህ ምርት ይሰረዝ?", "Choose a product and enter a valid quantity.": "ምርት ምረጥ እና ትክክለኛ ብዛት አስገባ።", "Not enough stock available.": "በቂ ክምችት የለም።", "Enter customer name.": "የደንበኛ ስም አስገባ።", "Delete this customer?": "ይህ ደንበኛ ይሰረዝ?", "Enter a description and valid amount.": "መግለጫና ትክክለኛ መጠን አስገባ።", "Delete this expense?": "ይህ ወጪ ይሰረዝ?", "Enter employee name and a valid salary.": "የሠራተኛ ስምና ትክክለኛ ደመወዝ አስገባ።", "Delete this employee?": "ይህ ሠራተኛ ይሰረዝ?", "Backup download failed. Try opening the app in Chrome.": "ምትኬ ማውረድ አልተሳካም። አፑን በ Chrome ለመክፈት ሞክር።", "This backup file is invalid.": "ይህ የምትኬ ፋይል ትክክል አይደለም።", "This will replace the current business data. Continue?": "ይህ አሁን ያለውን ዳታ ይተካል። ይቀጥል?", "Backup restored successfully.": "ምትኬ ተመልሷል።", "Could not save settings.": "ማስቀመጥ አልተቻለም።", "Enter a valid HTTPS Worker URL.": "ትክክለኛ HTTPS Worker አድራሻ አስገባ።", "Could not save API setting.": "ማስቀመጥ አልተቻለም።", "Worker URL saved. Log in to connect to D1.": "የ Worker አድራሻ ተቀምጧል። ለመገናኘት ግባ።", "Default Worker URL will be used.": "መደበኛው Worker አድራሻ ይጠቀማል።", "Unauthorized. Please log in.": "ፈቃድ የለም። እባክህ ግባ።"};
+const t=s=>(LANG==="am"&&AM[s])?AM[s]:s;
+function toast(msg){const el=$("toast");if(!el)return;el.textContent=msg;el.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove("show"),2600);}
+const num=v=>Number(v||0);
+const money=v=>num(v).toLocaleString(undefined,{maximumFractionDigits:2})+(LANG==="am"?" ብር":" ETB");
+const dateText=v=>{if(!v)return "—";const d=new Date(v);return isNaN(d)?"—":d.toLocaleDateString();};
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function loadAll(){
+ try{const x=JSON.parse(localStorage.getItem(DATA_KEY)||"null");if(x&&Array.isArray(x.products)&&Array.isArray(x.sales)&&Array.isArray(x.clients)&&Array.isArray(x.expenses)){data={...data,...x};if(!Array.isArray(data.employees))data.employees=[];}}
+ catch(e){console.warn("Business data could not be read",e);}
+ try{const a=JSON.parse(localStorage.getItem(AUTH_KEY)||"null");if(a&&a.username)auth=a;}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"null");if(s)settings={...settings,...s};if(!settings.apiUrl)settings.apiUrl=DEFAULT_API_URL;}catch(e){}
+}
+function persist(){
+ try{localStorage.setItem(DATA_KEY,JSON.stringify(data));renderAll();}
+ catch(e){alert(t("Saving failed. Your phone storage may be full. Download a backup if possible."));return;}
+ if(apiToken){
+  const snapshot=JSON.parse(JSON.stringify(data));
+  cloudSaveQueue=cloudSaveQueue.then(()=>apiRequest("/api/data",{method:"PUT",body:JSON.stringify({data:snapshot})}))
+   .then(()=>{if($("apiStatus"))$("apiStatus").textContent="Cloud sync: Saved successfully.";})
+   .catch(e=>{if($("apiStatus"))$("apiStatus").textContent="Cloud sync error: "+e.message;console.error("Cloud save failed",e);});
+ }
+}
+async function apiRequest(path,options={}){
+ const base=(settings.apiUrl||DEFAULT_API_URL).replace(/\/+$/,"");
+ const headers={"Content-Type":"application/json",...(options.headers||{})};
+ if(apiToken)headers.Authorization="Bearer "+apiToken;
+ const response=await fetch(base+path,{...options,headers});
+ let result={};try{result=await response.json();}catch(e){}
+ if(!response.ok)throw new Error(result.error||("Request failed: "+response.status));
+ return result;
+}
+async function setupAdmin(){
+ const setupKey=prompt(t("Enter the SETUP_KEY secret you saved in Cloudflare Worker:"));if(!setupKey)return;
+ const username=(prompt(t("Choose admin username (at least 3 characters):"),"admin")||"").trim();if(username.length<3){alert(t("Username must be at least 3 characters."));return;}
+ const password=prompt(t("Create admin password (at least 8 characters):"))||"";if(password.length<8){alert(t("Password must be at least 8 characters."));return;}
+ if(prompt(t("Confirm admin password:"))!==password){alert(t("Passwords do not match."));return;}
+ try{
+  const result=await fetch((settings.apiUrl||DEFAULT_API_URL).replace(/\/+$/,"")+"/api/setup",{method:"POST",headers:{"Content-Type":"application/json","X-Setup-Key":setupKey},body:JSON.stringify({username,password})});
+  let body={};try{body=await result.json();}catch(e){}
+  if(!result.ok)throw new Error(body.error||("Setup failed: "+result.status));
+  alert(t("Admin account created in Cloudflare. Now log in using your new username and password."));
+  $("loginUser").value=username;$("loginPass").value="";
+ }catch(e){alert(t("Admin setup failed: ")+e.message);}
+}
+async function login(){
+ const username=$("loginUser").value.trim(),password=$("loginPass").value;
+ if(!username||!password){$("loginError").textContent="Enter username and password.";return;}
+ $("loginError").textContent="Connecting to Cloudflare...";
+ try{
+  const result=await apiRequest("/api/login",{method:"POST",headers:{},body:JSON.stringify({username,password})});
+  apiToken=result.token;localStorage.setItem("ethiobiz-cloud-token-v1",apiToken);auth={username:result.admin?.username||username};
+  localStorage.setItem(AUTH_KEY,JSON.stringify(auth));
+  const remote=await apiRequest("/api/data");
+  const localHasData=data.products.length||data.sales.length||data.clients.length||data.expenses.length||data.employees.length;
+  const remoteHasData=remote.data.products.length||remote.data.sales.length||remote.data.clients.length||remote.data.expenses.length||remote.data.employees.length;
+  if(!remote.updatedAt&&!remoteHasData&&localHasData){
+   if(confirm(t("Cloud database is empty, but this phone has existing business data. Upload this phone's data to Cloudflare now?"))){
+    await apiRequest("/api/data",{method:"PUT",body:JSON.stringify({data})});
+   }else{data=remote.data;localStorage.setItem(DATA_KEY,JSON.stringify(data));}
+  }else{
+   data={...remote.data,employees:Array.isArray(remote.data.employees)?remote.data.employees:[]};
+   localStorage.setItem(DATA_KEY,JSON.stringify(data));
+  }
+  $("loginError").textContent="";$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");renderAll();
+  if($("apiStatus"))$("apiStatus").textContent="Cloud connected. Data is synced with D1.";
+ }catch(e){apiToken="";localStorage.removeItem("ethiobiz-cloud-token-v1");$("loginError").textContent=e.message;}
+}
+async function logout(){if(confirm(t("Are you sure you want to logout?"))){try{if(apiToken)await apiRequest("/api/logout",{method:"POST",body:"{}"});}catch(e){}apiToken="";localStorage.removeItem("ethiobiz-cloud-token-v1");$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginPass").value="";}}
+async function changePassword(){
+ if(!apiToken){alert(t("Please log in first."));return;}
+ const oldPassword=prompt(t("Enter current password:"));if(oldPassword===null)return;
+ const newPassword=prompt(t("Enter new password (at least 8 characters):"));if(newPassword===null)return;
+ if(newPassword.length<8){alert(t("Password must be at least 8 characters."));return;}
+ if(prompt(t("Confirm new password:"))!==newPassword){alert(t("Passwords do not match."));return;}
+ try{await apiRequest("/api/admin/change-password",{method:"POST",body:JSON.stringify({oldPassword,newPassword})});apiToken="";localStorage.removeItem("ethiobiz-cloud-token-v1");alert(t("Password changed successfully. Please log in again."));$("app").classList.add("hidden");$("loginScreen").classList.remove("hidden");$("loginPass").value="";}catch(e){alert(e.message);}
+}
+function go(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");renderAll();window.scrollTo(0,0);
+}
+function saveProduct(){
+ const id=$("productId").value,name=$("productName").value.trim(),cost=$("productCost").value,price=$("productPrice").value,qty=$("productQty").value,min=$("productMin").value;
+ if(!name||cost===""||price===""||qty===""||!Number.isFinite(num(cost))||!Number.isFinite(num(price))||!Number.isInteger(num(qty))||num(cost)<0||num(price)<0||num(qty)<0||!Number.isInteger(num(min))||num(min)<0){alert(t("Please enter valid product details."));return;}
+ if(id){const p=data.products.find(x=>String(x.id)===id);if(p)Object.assign(p,{name,cost:num(cost),price:num(price),qty:num(qty),min:num(min),category:$("productCategory").value.trim()});}
+ else data.products.push({id:Date.now(),name,cost:num(cost),price:num(price),qty:num(qty),min:num(min),category:$("productCategory").value.trim()});
+ clearProductForm();persist();toast(t(id?"Product updated.":"Product added."));
+}
+function editProduct(id){
+ const p=data.products.find(x=>x.id===id);if(!p)return;
+ $("productId").value=p.id;$("productName").value=p.name;$("productCost").value=p.cost;$("productPrice").value=p.price;$("productQty").value=p.qty;$("productMin").value=p.min??5;$("productCategory").value=p.category||"";
+ $("productFormTitle").textContent="Edit Product";$("cancelProductEdit").classList.remove("hidden");window.scrollTo(0,0);
+}
+function clearProductForm(){["productId","productName","productCost","productPrice","productQty","productCategory"].forEach(id=>$(id).value="");$("productMin").value=5;$("productFormTitle").textContent="Add Product";$("cancelProductEdit").classList.add("hidden");}
+function deleteProduct(id){if(confirm(t("Delete this product?"))){data.products=data.products.filter(p=>p.id!==id);persist();}}
+function renderProducts(){
+ const q=$("productSearch").value.toLowerCase();
+ const rows=data.products.filter(p=>p.name.toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q));
+ $("productRows").innerHTML=rows.length?rows.map(p=>`<tr><td><b>${safe(p.name)}</b><br><span class="muted">${safe(p.category||"")}</span></td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${p.qty}${p.qty<=num(p.min??5)?' <span class="pill red">${t("Low")}</span>':""}</td><td><div class="row-actions"><button onclick="editProduct(${Number(p.id)})">Edit</button><button class="danger" onclick="deleteProduct(${Number(p.id)})">Delete</button></div></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No products found.</td></tr>';
+}
+function recordSale(){
+ const id=num($("saleProduct").value),qty=num($("saleQty").value),p=data.products.find(x=>x.id===id);
+ if(!p||!Number.isInteger(qty)||qty<=0){alert(t("Choose a product and enter a valid quantity."));return;}
+ if(qty>p.qty){alert(t("Not enough stock available."));return;}
+ const customer=data.clients.find(c=>String(c.id)===$("saleCustomer").value);
+ const method=$("saleMethod").value;
+ if(method==="Credit"&&!customer){alert(t("Choose a customer for credit sales."));return;}
+ const sale={id:Date.now(),name:p.name,productId:p.id,qty,total:qty*p.price,cost:qty*p.cost,payment:method,customer:customer?customer.name:"",customerId:customer?customer.id:null,paid:method!=="Credit",note:$("saleNote").value.trim(),date:new Date().toISOString()};
+ data.sales.push(sale);
+ p.qty-=qty;$("saleQty").value="";$("saleNote").value="";persist();toast(t("Sale recorded successfully."));showReceipt(sale.id);
+}
+function addCustomer(){
+ const name=$("customerName").value.trim();if(!name){alert(t("Enter customer name."));return;}
+ data.clients.push({id:Date.now(),name,phone:$("customerPhone").value.trim(),address:$("customerAddress").value.trim()});
+ ["customerName","customerPhone","customerAddress"].forEach(id=>$(id).value="");persist();
+}
+function deleteCustomer(id){if(confirm(t("Delete this customer?"))){data.clients=data.clients.filter(c=>c.id!==id);persist();}}
+function addExpense(){
+ const name=$("expenseName").value.trim(),amount=num($("expenseAmount").value);if(!name||$("expenseAmount").value===""||amount<=0){alert(t("Enter a description and valid amount."));return;}
+ data.expenses.push({id:Date.now(),name,amount,category:$("expenseCategory").value,note:$("expenseNote").value.trim(),date:new Date().toISOString()});
+ ["expenseName","expenseAmount","expenseNote"].forEach(id=>$(id).value="");persist();
+}
+function deleteExpense(id){if(confirm(t("Delete this expense?"))){data.expenses=data.expenses.filter(e=>e.id!==id);persist();}}
+function addEmployee(){
+ const name=$("employeeName").value.trim(),salary=$("employeeSalary").value;
+ if(!name||salary===""||num(salary)<0){alert(t("Enter employee name and a valid salary."));return;}
+ data.employees.push({id:Date.now(),name,phone:$("employeePhone").value.trim(),role:$("employeeRole").value.trim(),salary:num(salary)});
+ ["employeeName","employeePhone","employeeRole","employeeSalary"].forEach(id=>$(id).value="");persist();
+}
+function deleteEmployee(id){if(confirm(t("Delete this employee?"))){data.employees=data.employees.filter(e=>e.id!==id);persist();}}
+function renderAll(){
+ const sales=data.sales.reduce((a,s)=>a+num(s.total),0),cost=data.sales.reduce((a,s)=>a+num(s.cost),0),expenses=data.expenses.reduce((a,e)=>a+num(e.amount),0),profit=sales-cost-expenses;
+ const units=data.products.reduce((a,p)=>a+num(p.qty),0),low=data.products.filter(p=>num(p.qty)<=num(p.min??5));
+ $("dashSales").textContent=money(sales);$("dashToday").textContent=money(data.sales.filter(s=>dayKey(s.date)===dayKey(new Date())).reduce((a,s)=>a+num(s.total),0));$("dashCredit").textContent=money(creditDue());$("dashExpenses").textContent=money(expenses);$("dashProfit").textContent=money(profit);$("dashProducts").textContent=data.products.length;$("dashCustomers").textContent=data.clients.length;$("dashEmployees").textContent=data.employees.length;$("dashUnits").textContent=units;$("dashLow").textContent=low.length;
+ $("repSales").textContent=money(sales);$("repCost").textContent=money(cost);$("repGross").textContent=money(sales-cost);$("repExpenses").textContent=money(expenses);$("repProfit").textContent=money(profit);$("repProducts").textContent=data.products.length;$("repStockValue").textContent=money(data.products.reduce((a,p)=>a+num(p.cost)*num(p.qty),0));
+ $("recentSales").innerHTML=data.sales.length?data.sales.slice(-5).reverse().map(s=>`<div class="statline"><span>${safe(s.name)} × ${num(s.qty)}<br><small>${dateText(s.date)}</small></span><b>${money(s.total)}</b></div>`).join(""):'<div class="empty">No sales yet.</div>';
+ $("lowStockList").innerHTML=low.length?low.map(p=>`<div class="statline"><span>${safe(p.name)}</span><b>${num(p.qty)} ${t("left")}</b></div>`).join(""):'<div class="empty">No low-stock products.</div>';
+ renderProducts();
+ $("saleProduct").innerHTML='<option value="">Choose product</option>'+data.products.map(p=>`<option value="${Number(p.id)}">${safe(p.name)} — ${p.qty} in stock — ${money(p.price)}</option>`).join("");
+ $("saleCustomer").innerHTML='<option value="">Walk-in customer</option>'+data.clients.map(c=>`<option value="${String(c.id)}">${safe(c.name)}</option>`).join("");
+ $("saleRows").innerHTML=data.sales.length?data.sales.slice().reverse().map(s=>`<tr><td>${dateText(s.date)}</td><td>${safe(s.name)}</td><td>${num(s.qty)}</td><td>${money(s.total)}</td><td>${safe(t(s.payment||"Cash"))}${s.payment==="Credit"?(s.paid?' <span class="pill green">'+t("Paid")+"</span>":' <span class="pill red">'+t("Unpaid")+"</span>"):""}</td><td><button class="smallbtn" onclick="showReceipt(${Number(s.id)})">🧾</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No sales recorded.</td></tr>';
+ $("customerRows").innerHTML=data.clients.length?data.clients.map(c=>`<tr><td>${safe(c.name)}</td><td>${safe(c.phone)}</td><td>${safe(c.address)}</td><td>${owed(c)>0?'<span class="pill red">'+money(owed(c))+"</span>":"—"}</td><td><button class="danger smallbtn" onclick="deleteCustomer(${Number(c.id)})">Delete</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No customers yet.</td></tr>';
+ $("expenseRows").innerHTML=data.expenses.length?data.expenses.slice().reverse().map(e=>`<tr><td>${dateText(e.date)}</td><td>${safe(e.name)}<br><small>${safe(e.note||"")}</small></td><td>${safe(e.category||"Other")}</td><td>${money(e.amount)}</td><td><button class="danger smallbtn" onclick="deleteExpense(${Number(e.id)})">Delete</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No expenses yet.</td></tr>';
+ $("employeeRows").innerHTML=data.employees.length?data.employees.map(e=>`<tr><td>${safe(e.name)}</td><td>${safe(e.phone)}</td><td>${safe(e.role)}</td><td>${money(e.salary)}</td><td><button class="danger smallbtn" onclick="deleteEmployee(${Number(e.id)})">Delete</button></td></tr>`).join(""):'<tr><td colspan="5" class="empty">No employees yet.</td></tr>';
+ $("businessName").value=settings.businessName;$("businessPhone").value=settings.businessPhone;$("businessAddress").value=settings.businessAddress;$("apiUrl").value=settings.apiUrl;$("apiStatus").textContent=apiToken?"Cloud connected. Data is synced with D1.":"Worker URL configured. Log in to connect to D1.";
+ renderChart();renderCredit();
+}
+function downloadBackup(){
+ try{const blob=new Blob([JSON.stringify({data,settings,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="EthioBiz-Pro-Backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+ catch(e){alert(t("Backup download failed. Try opening the app in Chrome."));}
+}
+function restoreBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{
+  try{const raw=JSON.parse(reader.result),d=raw.data||raw;
+   if(!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.clients)||!Array.isArray(d.expenses))throw Error("bad");
+   if(!confirm(t("This will replace the current business data. Continue?")))return;
+   data={...d,employees:Array.isArray(d.employees)?d.employees:[]};if(raw.settings)settings={...settings,...raw.settings};
+   persist();localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));alert(t("Backup restored successfully."));
+  }catch(e){alert(t("This backup file is invalid."));}
+  finally{$("restoreFile").value="";}
+ };reader.readAsText(file);
+}
+function saveBusinessSettings(){
+ settings.businessName=$("businessName").value.trim();settings.businessPhone=$("businessPhone").value.trim();settings.businessAddress=$("businessAddress").value.trim();
+ try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));toast(t("Business details saved."));}catch(e){alert(t("Could not save settings."));}
+}
+function saveApiUrl(){
+ const value=$("apiUrl").value.trim();
+ if(value&&!/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:\/.*)?$/i.test(value)){alert(t("Enter a valid HTTPS Worker URL."));return;}
+ settings.apiUrl=value||DEFAULT_API_URL;try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));$("apiStatus").textContent=value?"Worker URL saved. Log in to connect to D1.":"Default Worker URL will be used.";toast(t("API URL setting saved."));}catch(e){alert(t("Could not save API setting."));}
+}
+$("loginPass").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
+loadAll();
+if(!settings.apiUrl)settings.apiUrl=DEFAULT_API_URL;
+
+/* ===== EthioBiz Pro v2 additions ===== */
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+let chartDays=7;
+function setRange(n){chartDays=n;$("rng7").classList.toggle("on",n===7);$("rng30").classList.toggle("on",n===30);renderChart();}
+function renderChart(){
+ const box=$("chartBox");if(!box)return;
+ const N=chartDays,days=[],map={};
+ for(let i=N-1;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push({k:dayKey(d),d,v:0});}
+ days.forEach(x=>map[x.k]=x);
+ data.sales.forEach(s=>{const x=map[dayKey(s.date)];if(x)x.v+=num(s.total);});
+ const total=days.reduce((a,x)=>a+x.v,0),best=days.reduce((a,x)=>x.v>a.v?x:a,days[0]);
+ $("chartSum").innerHTML=`<span>${t("Total")}: <b>${money(total)}</b></span><span>${t("Best day")}: <b>${best.v?money(best.v):"—"}</b></span>`;
+ const W=600,H=220,pl=10,pr=10,pt=16,pb=28,max=Math.max(...days.map(x=>x.v),1);
+ const px=i=>pl+i*(W-pl-pr)/(N-1),py=v=>H-pb-(v/max)*(H-pt-pb);
+ let line="M"+px(0)+" "+py(days[0].v);
+ for(let i=1;i<N;i++){const x0=px(i-1),y0=py(days[i-1].v),x1=px(i),y1=py(days[i].v),mx=(x0+x1)/2;line+=` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`;}
+ const area=line+` L${px(N-1)} ${H-pb} L${px(0)} ${H-pb} Z`;
+ let grid="";for(let g=0;g<=3;g++){const y=pt+g*(H-pt-pb)/3;grid+=`<line class="ch-grid" x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}"/>`;}
+ const ticks=N===7?[0,1,2,3,4,5,6]:[0,7,14,21,29];
+ let labels=ticks.map(i=>`<text class="ch-txt" x="${px(i)}" y="${H-8}" text-anchor="${i===0?"start":i===N-1?"end":"middle"}">${days[i].d.getDate()}/${days[i].d.getMonth()+1}</text>`).join("");
+ const li=N-1;
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales chart"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--purple2);stop-opacity:.38"/><stop offset="1" style="stop-color:var(--purple2);stop-opacity:0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#cg)"/><path class="ch-line" d="${line}"/><circle class="ch-dot" cx="${px(li)}" cy="${py(days[li].v)}" r="5"/>${labels}</svg>`;
+}
+function owed(c){return data.sales.filter(s=>s.payment==="Credit"&&!s.paid&&(String(s.customerId)===String(c.id)||(!s.customerId&&s.customer===c.name))).reduce((a,s)=>a+num(s.total),0);}
+function creditDue(){return data.sales.filter(s=>s.payment==="Credit"&&!s.paid).reduce((a,s)=>a+num(s.total),0);}
+function waPhone(p){const d=String(p||"").replace(/\D/g,"");if(d.startsWith("251"))return d;if(d.length===10&&d[0]==="0")return "251"+d.slice(1);if(d.length===9)return "251"+d;return d;}
+function renderCredit(){
+ const el=$("creditList");if(!el)return;
+ const unpaid=data.sales.filter(s=>s.payment==="Credit"&&!s.paid);
+ if(!unpaid.length){el.innerHTML='<div class="empty">No unpaid credit.</div>';return;}
+ const groups={};
+ unpaid.forEach(s=>{const key=s.customerId||s.customer||"?";(groups[key]=groups[key]||{name:s.customer||"—",id:s.customerId,sales:[]}).sales.push(s);});
+ el.innerHTML=`<div class="statline"><span>${t("Total owed")}</span><b>${money(creditDue())}</b></div>`+Object.values(groups).map(g=>{
+  const cl=data.clients.find(c=>String(c.id)===String(g.id))||data.clients.find(c=>c.name===g.name)||{};
+  const sum=g.sales.reduce((a,s)=>a+num(s.total),0);
+  const msg=encodeURIComponent((LANG==="am"?"ሰላም "+g.name+"፣ ያልተከፈለ ብድርዎ "+money(sum)+" ነው። እባክዎ ይክፈሉ። አመሰግናለሁ።":"Hello "+g.name+", your unpaid balance is "+money(sum)+". Please pay when you can. Thank you.")+(settings.businessName?"\n— "+settings.businessName:""));
+  const remind=cl.phone?`<a href="https://wa.me/${waPhone(cl.phone)}?text=${msg}" target="_blank" rel="noopener"><button class="smallbtn secondary" type="button">📲 ${t("Remind")}</button></a>`:"";
+  return `<div class="cr-cust"><div class="cr-top"><b>${safe(g.name)}</b><span class="pill red">${money(sum)}</span></div>${g.sales.slice().reverse().map(s=>`<div class="cr-sale"><span>${safe(s.name)} × ${num(s.qty)}<br><small class="muted">${dateText(s.date)}</small></span><span style="text-align:right"><b>${money(s.total)}</b><br><button class="smallbtn success" onclick="markPaid(${Number(s.id)})">${t("Mark Paid")}</button></span></div>`).join("")}<div style="margin-top:8px">${remind}</div></div>`;
+ }).join("");
+}
+function markPaid(id){const s=data.sales.find(x=>x.id===id);if(!s)return;if(!confirm(t("Mark this credit as paid?")))return;s.paid=true;s.paidAt=new Date().toISOString();persist();toast(t("Marked as paid."));}
+/* receipts */
+let curReceipt=null;
+function receiptNo(s){return "R"+String(s.id).slice(-6);}
+function receiptText(s){
+ const L=[];
+ L.push(settings.businessName||"EthioBiz Pro");if(settings.businessPhone)L.push(settings.businessPhone);if(settings.businessAddress)L.push(settings.businessAddress);
+ L.push("------------------------");
+ L.push(t("Receipt No")+": "+receiptNo(s));L.push(t("Date")+": "+new Date(s.date).toLocaleString());
+ if(s.customer)L.push(t("Customer")+": "+s.customer);
+ L.push(s.name+" × "+num(s.qty));L.push(t("Total")+": "+money(s.total));
+ L.push(t("Payment")+": "+t(s.payment||"Cash")+(s.payment==="Credit"?" — "+(s.paid?t("Paid"):t("UNPAID (Credit)")):""));
+ L.push("------------------------");L.push(t("Thank you!"));
+ return L.join("\n");
+}
+function showReceipt(id){
+ const s=data.sales.find(x=>x.id===id);if(!s)return;curReceipt=s;
+ const unit=num(s.qty)?num(s.total)/num(s.qty):0;
+ $("receiptBox").innerHTML=`<h5>${safe(settings.businessName||"EthioBiz Pro")}</h5>${settings.businessPhone?`<div class="rc-sub">${safe(settings.businessPhone)}</div>`:""}${settings.businessAddress?`<div class="rc-sub">${safe(settings.businessAddress)}</div>`:""}<hr><div class="rc-row"><span>${t("Receipt No")}</span><b>${receiptNo(s)}</b></div><div class="rc-row"><span>${t("Date")}</span><span>${safe(new Date(s.date).toLocaleString())}</span></div>${s.customer?`<div class="rc-row"><span>${t("Customer")}</span><span>${safe(s.customer)}</span></div>`:""}<hr><div class="rc-row"><span>${safe(s.name)} × ${num(s.qty)}</span><span>${money(s.total)}</span></div><div class="rc-row" style="color:#777"><span>${num(s.qty)} × ${money(unit)}</span><span></span></div><hr><div class="rc-row rc-total"><span>${t("Total")}</span><span>${money(s.total)}</span></div><div class="rc-row"><span>${t("Payment")}</span><span>${safe(t(s.payment||"Cash"))}</span></div>${s.payment==="Credit"?`<div class="rc-row"><span>${t("Status")}</span><b style="color:${s.paid?"#138a55":"#dc4545"}">${s.paid?t("Paid"):t("UNPAID (Credit)")}</b></div>`:""}<div class="rc-ty">${t("Thank you!")}</div>`;
+ $("receiptModal").classList.remove("hidden");
+}
+function closeReceipt(){$("receiptModal").classList.add("hidden");}
+function shareReceipt(kind){
+ if(!curReceipt)return;const text=receiptText(curReceipt);
+ if(kind==="wa"){const cl=data.clients.find(c=>String(c.id)===String(curReceipt.customerId));const ph=cl&&cl.phone?waPhone(cl.phone):"";window.open("https://wa.me/"+ph+"?text="+encodeURIComponent(text),"_blank");}
+ else window.open("https://t.me/share/url?url="+encodeURIComponent(" ")+"&text="+encodeURIComponent(text),"_blank");
+}
+function copyReceipt(){const text=receiptText(curReceipt);try{navigator.clipboard.writeText(text).then(()=>toast(t("Copied!")),()=>toast(text));}catch(e){toast(text);}}
+/* theme + language */
+function setThemeIcon(){const th=document.documentElement.getAttribute("data-theme");document.querySelectorAll(".themeBtn").forEach(b=>b.textContent=th==="dark"?"☀️":"🌙");const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=th==="dark"?"#191327":"#6d28d9";}
+function toggleTheme(){const th=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",th);try{localStorage.setItem("ethiobiz-theme",th);}catch(e){}setThemeIcon();}
+function toggleLang(){LANG=LANG==="am"?"en":"am";try{localStorage.setItem("ethiobiz-lang",LANG);}catch(e){}document.documentElement.lang=LANG;document.querySelectorAll(".langBtn").forEach(b=>b.textContent=LANG==="am"?"EN":"አማ");renderAll();applyLang();}
+let _obs=null,_busy=false,_timer=null;
+function trNode(n){
+ if(n.__t!==undefined&&n.nodeValue!==n.__t&&n.nodeValue!==n.__o){n.__o=n.nodeValue;}
+ if(n.__o===undefined)n.__o=n.nodeValue;
+ const raw=n.__o,trimmed=raw.trim();if(!trimmed)return;
+ const tr=LANG==="am"&&AM[trimmed]?raw.replace(trimmed,AM[trimmed]):raw;
+ if(n.nodeValue!==tr)n.nodeValue=tr;n.__t=tr;
+}
+function trAttr(el,a){
+ const k="__a_"+a;let o=el[k];const cur=el.getAttribute(a);
+ if(o===undefined||(cur!==o.t&&cur!==o.o))o=el[k]={o:cur,t:cur};
+ const tr=LANG==="am"&&AM[o.o]?AM[o.o]:o.o;if(cur!==tr)el.setAttribute(a,tr);o.t=tr;
+}
+function applyLang(){
+ if(_busy)return;_busy=true;if(_obs)_obs.disconnect();
+ try{
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return(p==="SCRIPT"||p==="STYLE")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(trNode);
+  document.querySelectorAll("[placeholder]").forEach(e=>trAttr(e,"placeholder"));
+  document.querySelectorAll("[title]").forEach(e=>trAttr(e,"title"));
+ }finally{_busy=false;if(_obs)_obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+}
+function startLangObserver(){_obs=new MutationObserver(()=>{if(_busy)return;clearTimeout(_timer);_timer=setTimeout(applyLang,30);});_obs.observe(document.body,{childList:true,subtree:true,characterData:true});}
+/* PWA */
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;if($("installBtn")){$("installBtn").classList.remove("hidden");$("installHint").classList.add("hidden");}});
+function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;$("installBtn").classList.add("hidden");});}
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+
+setThemeIcon();document.documentElement.lang=LANG;document.querySelectorAll(".langBtn").forEach(b=>b.textContent=LANG==="am"?"EN":"አማ");applyLang();startLangObserver();
+</script>
+</body>
+</html>
